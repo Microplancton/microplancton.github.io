@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="777f427d9036bba2" />
+<title>Аудиопункт — интернет-магазин портативного звука</title>
+<meta name="description" content="Аудиопункт — интернет-магазин портативных Hi-Fi плееров, наушников и аксессуаров. Гарантия 2 года, доставка по России. Учебный прототип интернет-магазина.">
+<meta name="keywords" content="интернет-магазин, hi-fi плеер, наушники, ЦАП, портативный звук">
+<meta property="og:title" content="Аудиопункт — магазин портативного звука">
+<meta property="og:description" content="Плееры, наушники и аксессуары для аудиофилов. Учебный прототип интернет-магазина.">
+<!-- Счётчик Яндекс.Метрики: в реальном магазине сюда вставляется код счётчика (metrika.yandex.ru).
+     В offline-прототипе код не подключается, место под него зарезервировано в разделе «Отчёт и качество». -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d9a441'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23141312'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#151312; --panel:#1f1c19; --panel2:#26221e; --line:#38332c;
+  --ink:#f3ede1; --muted:#b9ae9d; --accent:#d9a441; --accent-d:#b58430; --cream:#f2ecdf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'PT Sans',Arial,sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:.01em}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1080px;margin:0 auto;padding:0 22px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(21,19,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:20px;color:var(--ink);font-weight:700}
+.logo:hover{text-decoration:none}
+.logo .dot{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.logo .dot i{width:12px;height:12px;border-radius:50%;background:var(--bg);display:block}
+nav.main{display:flex;gap:4px;margin-left:8px}
+nav.main a{color:var(--muted);padding:8px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+nav.main a:hover{color:var(--ink);background:var(--panel2);text-decoration:none}
+nav.main a.act{color:var(--accent)}
+.hspace{flex:1}
+.cartbtn{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer;font:inherit}
+.cartbtn:hover{border-color:var(--accent-d)}
+.cartbtn svg{width:18px;height:18px}
+.badge{background:var(--accent);color:#1b160c;font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer}
+/* ---------- hero ---------- */
+.hero{padding:64px 0 54px;border-bottom:1px solid var(--line);background:
+  radial-gradient(700px 300px at 85% 0%,rgba(217,164,65,.10),transparent 60%),
+  radial-gradient(500px 260px at 0% 100%,rgba(217,164,65,.06),transparent 60%)}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.12;margin-bottom:16px}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:46ch;margin-bottom:26px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#1b160c;font-weight:700;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;font:inherit;font-size:15px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{background:#e5b558;transform:translateY(-1px);box-shadow:0 6px 18px rgba(217,164,65,.25);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent-d);box-shadow:none}
+.heroart{justify-self:center;width:100%;max-width:460px}
+.heroart .tile{border-radius:18px;border:1px solid var(--line);aspect-ratio:4/3}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+/* ---------- sections ---------- */
+section{padding:52px 0}
+.sec-head{margin-bottom:26px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.sec-head p{color:var(--muted);max-width:60ch}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent-d)}
+.tile{background:var(--cream);aspect-ratio:4/3;display:grid;place-items:center}
+.tile svg{width:78%;height:auto}
+.card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-size:19px}
+.card .desc{color:var(--muted);font-size:14px;flex:1}
+.prow{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.price{font-weight:700;font-size:18px;white-space:nowrap}
+.mini{background:var(--accent);border:0;color:#1b160c;font-weight:700;border-radius:8px;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px;transition:background .15s}
+.mini:hover{background:#e5b558}
+/* advantages */
+.adv{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.adv .ic{width:44px;height:44px;border-radius:10px;background:rgba(217,164,65,.14);display:grid;place-items:center;margin-bottom:12px}
+.adv h3{font-size:17px;margin-bottom:6px}
+.adv p{color:var(--muted);font-size:14px}
+/* steps band */
+.band{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.band .num{font-family:Georgia,serif;font-size:34px;color:var(--accent)}
+.band h3{font-size:17px;margin:4px 0 6px}
+.band p{color:var(--muted);font-size:14px}
+/* ---------- catalog ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:14px;transition:.15s}
+.chip:hover{color:var(--ink)}
+.chip.act{background:var(--accent);border-color:var(--accent);color:#1b160c;font-weight:700}
+/* ---------- product page ---------- */
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.pd .tile{border-radius:16px;border:1px solid var(--line)}
+.pd h1{font-size:clamp(26px,3.4vw,36px);margin:6px 0 10px}
+.pd .price{font-size:26px}
+.pd .price small{color:var(--muted);font-weight:400;font-size:13px;display:block}
+.specs{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;font-size:14.5px;border-bottom:1px solid var(--line)}
+.specs div:last-child{border-bottom:0}
+.specs b{font-weight:700}
+.crumb{color:var(--muted);font-size:13px;margin-bottom:18px}
+.crumb a{color:var(--muted)}
+.backlink{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--muted)}
+/* ---------- pages ---------- */
+.page{padding:46px 0 64px;min-height:60vh}
+.page h1{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.page .sub{color:var(--muted);max-width:62ch;margin-bottom:28px}
+.textblock p{margin-bottom:12px;max-width:70ch}
+.textblock p b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--accent);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tblwrap{margin:20px 0}
+.principles li{margin-bottom:10px;color:var(--muted)}
+.principles li b{color:var(--ink)}
+ul.check{list-style:none;margin:14px 0}
+ul.check li{padding:6px 0 6px 30px;position:relative;color:var(--muted)}
+ul.check li::before{content:"";position:absolute;left:0;top:10px;width:16px;height:16px;border-radius:5px;background:var(--accent);opacity:.9}
+ul.check li::after{content:"";position:absolute;left:5px;top:12px;width:5px;height:9px;border-right:2px solid #1b160c;border-bottom:2px solid #1b160c;transform:rotate(40deg)}
+code,pre{font-family:'PT Mono','Courier New',monospace;font-size:13.5px}
+pre{background:#0f0e0d;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:10px 0;color:#e6ddcb}
+/* forms */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 13px;font:inherit}
+.field input:focus,.field textarea:focus{border-color:var(--accent-d);outline:none}
+.radio-row{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}
+.radio-row label{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.radio-row input{accent-color:var(--accent)}
+.okbox{background:rgba(84,160,90,.12);border:1px solid #3f7a47;color:#a9d9ae;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14.5px}
+.errbox{background:rgba(190,70,60,.12);border:1px solid #7a4038;color:#e3a49c;border-radius:12px;padding:12px 16px;margin-top:10px;font-size:14.5px}
+/* cart */
+.cart-item{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.cart-item .tile{width:86px;aspect-ratio:4/3;border-radius:8px;flex:none}
+.cart-item .tile svg{width:70%}
+.cart-item .grow{flex:1}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);cursor:pointer;font-size:16px}
+.qty span{min-width:26px;text-align:center}
+.link-danger{color:#e3a49c;background:none;border:0;cursor:pointer;font:inherit;font-size:13.5px;padding:0}
+.link-danger:hover{text-decoration:underline}
+.sumline{display:flex;justify-content:space-between;padding:8px 0;font-size:15px}
+.sumline.total{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:20px;font-weight:700}
+/* report */
+.report-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.note{color:var(--muted);font-size:13.5px;margin-top:8px}
+.score-final{font-family:Georgia,serif;font-size:44px;color:var(--accent);line-height:1}
+/* admin */
+.admin-note{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--muted);font-size:13.5px;margin-bottom:20px}
+.order-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.order-row .grow{flex:1;min-width:200px}
+.status{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:rgba(217,164,65,.16);color:var(--accent)}
+.status.done{background:rgba(84,160,90,.16);color:#8fce96}
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0 28px;margin-top:20px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;font-family:'PT Sans',Arial,sans-serif}
+footer ul{list-style:none}
+footer li{margin-bottom:8px}
+footer a,footer li{color:var(--muted);font-size:14.5px}
+.footnote{color:#7d7466;font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#1b160c;font-weight:700;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+/* responsive */
+@media(max-width:900px){
+  .hero .container,.pd,.report-grid{grid-template-columns:1fr}
+  .grid3,.grid4,.band{grid-template-columns:1fr 1fr}
+  nav.main{display:none;position:absolute;top:62px;left:0;right:0;background:var(--panel);flex-direction:column;padding:10px;border-bottom:1px solid var(--line)}
+  nav.main.open{display:flex}
+  .burger{display:block}
+}
+@media(max-width:560px){.grid3,.grid4,.band{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container hbar">
+    <a class="logo" href="#/"><span class="dot"><i></i></span>Аудиопункт</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav class="main" id="mainnav">
+      <a href="#/" data-nav="home">Главная</a>
+      <a href="#/catalog" data-nav="catalog">Каталог</a>
+      <a href="#/delivery" data-nav="delivery">Доставка и оплата</a>
+      <a href="#/about" data-nav="about">О компании</a>
+      <a href="#/report" data-nav="report">Отчёт по ГОСТ</a>
+      <a href="#/admin" data-nav="admin">Админ-панель</a>
+    </nav>
+    <div class="hspace"></div>
+    <button class="cartbtn" id="cartBtn" aria-label="Корзина">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+      <span>Корзина</span><span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#/" style="margin-bottom:14px"><span class="dot"><i></i></span>Аудиопункт</a>
+        <p style="color:var(--muted);font-size:14.5px;max-width:40ch">Магазин портативного звука: Hi-Fi плееры, наушники и аксессуары. Гарантия 2 года на всю технику.</p>
+      </div>
+      <div>
+        <h4>Покупателям</h4>
+        <ul>
+          <li><a href="#/catalog">Каталог</a></li>
+          <li><a href="#/delivery">Доставка и оплата</a></li>
+          <li><a href="#/cart">Корзина</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#/about">О компании</a></li>
+          <li><a href="#/report">Отчёт по ГОСТ Р 71362-2024</a></li>
+          <li><a href="#/admin">Админ-панель (демо)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footnote">«Аудиопункт» — учебный прототип интернет-магазина, созданный для лабораторной работы по дисциплине «Управление цифровым бизнесом». Товары и цены — условные.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+document.documentElement.classList.add('js');
+
+/* ================= данные каталога ================= */
+const ART = {
+  player: `<svg viewBox="0 0 200 150" width="400" height="300" role="img" aria-label="Иллюстрация: портативный Hi-Fi плеер"><rect x="66" y="12" width="68" height="126" rx="12" fill="#2b2723" stroke="#463f37"/><rect x="74" y="24" width="52" height="46" rx="4" fill="#12100d"/><polyline points="80,52 88,38 96,58 104,30 112,48 120,40" fill="none" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="74" y="76" width="52" height="5" rx="2.5" fill="#463f37"/><circle cx="100" cy="106" r="17" fill="#d9a441"/><circle cx="100" cy="106" r="10" fill="#f2ecdf"/><circle cx="100" cy="106" r="3" fill="#1b160c"/><rect x="78" y="128" width="18" height="4" rx="2" fill="#463f37"/><rect x="104" y="128" width="18" height="4" rx="2" fill="#463f37"/></svg>`,
+  headphones: `<svg viewBox="0 0 200 150" width="400" height="300" role="img" aria-label="Иллюстрация: полноразмерные наушники"><path d="M50 92 C50 40 150 40 150 92" fill="none" stroke="#2b2723" stroke-width="9" stroke-linecap="round"/><rect x="38" y="84" width="26" height="42" rx="12" fill="#d9a441"/><rect x="136" y="84" width="26" height="42" rx="12" fill="#d9a441"/><rect x="44" y="90" width="14" height="30" rx="7" fill="#8a5a33"/><rect x="142" y="90" width="14" height="30" rx="7" fill="#8a5a33"/><path d="M64 116 q36 22 72 0" fill="none" stroke="#2b2723" stroke-width="4" stroke-linecap="round"/></svg>`,
+  iem: `<svg viewBox="0 0 200 150" width="400" height="300" role="img" aria-label="Иллюстрация: внутриканальные наушники"><circle cx="66" cy="46" r="16" fill="#2b2723" stroke="#463f37"/><circle cx="66" cy="46" r="7" fill="#d9a441"/><circle cx="128" cy="40" r="16" fill="#2b2723" stroke="#463f37"/><circle cx="128" cy="40" r="7" fill="#d9a441"/><path d="M62 60 q-8 40 24 52 q34 12 40 -60" fill="none" stroke="#8a5a33" stroke-width="3.4" stroke-linecap="round"/><path d="M132 54 q-4 36 14 46 q18 9 22 -50" fill="none" stroke="#8a5a33" stroke-width="3.4" stroke-linecap="round"/><rect x="96" y="118" width="34" height="12" rx="6" fill="#463f37"/></svg>`,
+  dac: `<svg viewBox="0 0 200 150" width="400" height="300" role="img" aria-label="Иллюстрация: портативный ЦАП-усилитель"><rect x="76" y="14" width="48" height="122" rx="10" fill="#2b2723" stroke="#463f37"/><rect x="86" y="26" width="28" height="10" rx="5" fill="#12100d" stroke="#d9a441"/><circle cx="100" cy="64" r="16" fill="#d9a441"/><path d="M100 52 v24" stroke="#1b160c" stroke-width="3"/><circle cx="100" cy="98" r="6" fill="#463f37"/><circle cx="100" cy="120" r="7" fill="none" stroke="#8a5a33" stroke-width="3"/><path d="M80 34 h-10 M80 116 h-10" stroke="#463f37" stroke-width="3" stroke-linecap="round"/></svg>`,
+  cable: `<svg viewBox="0 0 200 150" width="400" height="300" role="img" aria-label="Иллюстрация: кабель для наушников"><path d="M40 40 q40 -18 60 8 q18 26 -14 34 q-36 8 -20 34 q14 24 54 12" fill="none" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/><rect x="128" y="118" width="34" height="14" rx="7" fill="#d9a441"/><rect x="160" y="121" width="14" height="8" rx="3" fill="#2b2723" stroke="#463f37"/><circle cx="40" cy="40" r="7" fill="#d9a441"/></svg>`,
+  stand: `<svg viewBox="0 0 200 150" width="400" height="300" role="img" aria-label="Иллюстрация: деревянная подставка"><path d="M52 128 h96" stroke="#8a5a33" stroke-width="8" stroke-linecap="round"/><path d="M64 128 v-52 a36 36 0 0 1 72 0 v52" fill="none" stroke="#8a5a33" stroke-width="7" stroke-linecap="round"/><rect x="76" y="70" width="20" height="44" rx="9" fill="#d9a441"/><rect x="104" y="70" width="20" height="44" rx="9" fill="#d9a441"/><path d="M76 70 a24 24 0 0 1 48 0" fill="none" stroke="#5d3c20" stroke-width="6"/></svg>`,
+  tws: `<svg viewBox="0 0 200 150" width="400" height="300" role="img" aria-label="Иллюстрация: беспроводные наушники в кейсе"><rect x="56" y="58" width="88" height="66" rx="18" fill="#2b2723" stroke="#463f37"/><path d="M56 82 h88" stroke="#463f37"/><rect x="66" y="34" width="26" height="30" rx="13" fill="#d9a441"/><rect x="108" y="34" width="26" height="30" rx="13" fill="#d9a441"/><circle cx="79" cy="46" r="4" fill="#1b160c"/><circle cx="121" cy="46" r="4" fill="#1b160c"/><circle cx="100" cy="106" r="7" fill="#463f37"/><path d="M74 96 h10" stroke="#d9a441" stroke-width="3" stroke-linecap="round"/></svg>`
+};
+
+const PRODUCTS = [
+  {id:'nord-p2', cat:'Плееры', name:'Плеер «Норд П2»', short:'Hi-Fi плеер с двумя ЦАП и выходом 4,4 мм', price:24990,
+   art:'player', badge:'Хит продаж',
+   specs:{'Декодер':'двухканальный ЦАП, дельта-сигма','Выходы':'3,5 мм + балансный 4,4 мм','Память':'64 ГБ, слот microSD до 256 ГБ','Форматы':'FLAC, DSD, WAV, ALAC, MP3','Автономность':'до 18 часов','Вес':'215 г'},
+   desc:['Плеер «Норд П2» — рабочая лошадка для тех, кто слушает FLAC в метро и в дороге. Двухканальный ЦАП тянет и чувствительные внутриканальные наушники, и полноразмерные «мониторы», а балансный выход 4,4 мм даёт запас по мощности.',
+    'Управление — физическая кнопка воспроизведения и колёсико громкости: в кармане куртки трек переключается вслепую. Поддерживаются все массовые форматы lossless, включая FLAC и DSD.',
+    'Каждый плеер перед отправкой проходит проверку каналов и замену защитной плёнки на экране — делает это наш мастер, а не конвейер.']},
+  {id:'volna-m1', cat:'Наушники', name:'Наушники «Волна М1»', short:'Закрытые динамические, съёмный кабель', price:9490,
+   art:'headphones', badge:'Выбор редакции',
+   specs:{'Излучатели':'динамические, 40 мм','Импеданс':'32 Ом','Частотный диапазон':'10 Гц – 40 кГц','Кабель':'съёмный, 3,5 мм, 1,2 м','Вес':'260 г','Чехол':'в комплекте'},
+   desc:['«Волна М1» — наушники для ежедневных маршрутов: закрытая конструкция держит шум вагона на приличном уровне, а драйверы 40 мм дают тёплый, не утомительный звук.',
+    'Съёмный кабель спасает, когда провод перетёрся у разъёма, — заменяется за минуту без паяльника.',
+    'Амбушюры из «дышащего» кожзама идут в комплекте двенадцать штук: длинные и короткие, под любое ухо.']},
+  {id:'rif-3', cat:'Наушники', name:'Наушники «Риф 3»', short:'Внутриканальные, три излучателя, 2-pin', price:7990,
+   art:'iem', badge:'Новинка',
+   specs:{'Излучатели':'1 динамический + 2 арматурных','Импеданс':'18 Ом','Кабель':'2-pin 0,78 мм, посеребрённый','Наконечники':'силиконовые и пенные, 3 размера','Гарантия':'2 года'},
+   desc:['«Риф 3» — гибридные внутриканальные наушники: динамический излучатель отвечает за низ, пара арматурных — за детальность в верхах.',
+    'Разъёмный кабель 2-pin 0,78 мм — стандарт, к которому подойдут кабели сторонних производителей.',
+    'В комплекте — три пары силиконовых и пара пенных наконечников: с пенными слышно меньше вокзального гула и больше вокала.']},
+  {id:'delta-d2', cat:'ЦАПы', name:'ЦАП-усилитель «Дельта Д2»', short:'USB-C dongle с балансным выходом', price:12490,
+   art:'dac', badge:'Хит продаж',
+   specs:{'Подключение':'USB-C (OTG)','Выходы':'3,5 мм + 4,4 мм','Мощность':'до 600 мВт на 32 Ом','Частота дискретизации':'до 768 кГц / DSD512','Габариты':'62 × 25 × 14 мм'},
+   desc:['«Дельта Д2» превращает смартфон или ноутбук в источник для серьёзных наушников: подключается по USB-C и не требует зарядки — питается от устройства.',
+    'Два выхода, аналоговый регулятор громкости и алюминиевый корпус с гравировкой.',
+    'Совместим с Android, iOS и Windows; поддерживает FLAC до 768 кГц и DSD512.']},
+  {id:'med-7', cat:'Аксессуары', name:'Кабель «Медь 7»', short:'Посеребрённая медь, 2-pin 0,78 мм', price:3990,
+   art:'cable', badge:'',
+   specs:{'Проводник':'посеребрённая медь, 8 жил','Разъёмы':'2-pin 0,78 мм','Джек':'3,5 мм или 4,4 мм (на выбор)','Длина':'1,2 м','Оплётка':'нейлон'},
+   desc:['Замена штатному кабелю: посеребрённая медь добавляет верхам воздуха, а нейлоновая оплётка не сворачивается в узлы.',
+    'Собирается под ваш разъём — 3,5 мм или балансный 4,4 мм — укажите вариант при оформлении заказа.',
+    'Двухлетняя гарантия на разъёмы.']},
+  {id:'gnezdo', cat:'Аксессуары', name:'Подставка «Гнездо»', short:'Массив ореха, под наушники и плеер', price:1990,
+   art:'stand', badge:'Готово к отправке',
+   specs:{'Материал':'массив ореха, масло-воск','Высота':'27 см','Совместимость':'наушники до 420 мм в обхвате','Отсек':'для плеера или ЦАПа'},
+   desc:['Подставка из массива ореха, покрытого маслом-воском: наушники с неё не соскальзывают, а подставку приятно держать в руках.',
+    'В нижнем отсеке остаётся место для плеера или кабелей.',
+    'Каждое «Гнездо» шлифуется вручную, поэтому оттенок дерева немного отличается — это не дефект, а характер материала.']},
+  {id:'pika-p1', cat:'Наушники', name:'Наушники «Пика П1»', short:'Беспроводные, ANC, до 30 часов', price:14990,
+   art:'tws', badge:'Скидка',
+   specs:{'Тип':'внутриканальные, TWS','Шумоподавление':'активное (ANC), до −35 дБ','Кодеки':'SBC, AAC, LDAC','Автономность':'до 30 часов с кейсом','Защита':'IPX5'},
+   desc:['«Пика П1» — для тех, кому важен звук, но жизнь без проводов всё-таки удобнее. Активное шумоподавление гасит низкие частоты — двигателя и кондиционера почти не слышно.',
+    'Кодек LDAC тянет FLAC с плеера без пересжатия.',
+    'Кейс заряжается по USB-C, полный цикл — час.']}
+];
+
+const CATS = ['Все','Плееры','Наушники','ЦАПы','Аксессуары'];
+
+/* ================= состояние ================= */
+let cart = [];
+try{ cart = JSON.parse(localStorage.getItem('ap_cart')||'[]'); }catch(e){ cart=[]; }
+const saveCart = ()=>{ try{localStorage.setItem('ap_cart', JSON.stringify(cart));}catch(e){} };
+const byId = id => PRODUCTS.find(p=>p.id===id);
+const fmt = n => n.toLocaleString('ru-RU')+' ₽';
+
+function cartQty(){ return cart.reduce((s,i)=>s+i.qty,0); }
+function cartTotal(){ return cart.reduce((s,i)=>{const p=byId(i.id); return s+(p?p.price*i.qty:0);},0); }
+function updateBadge(){ document.getElementById('cartCount').textContent = cartQty(); }
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ================= картинки и утилиты ================= */
+const iconCheck = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+const iconShield = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>`;
+const iconTruck = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="13" height="10" rx="1"/><path d="M14 9h4l4 4v3h-8"/><circle cx="6" cy="18.5" r="1.7"/><circle cx="17.5" cy="18.5" r="1.7"/></svg>`;
+const iconHeadset = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/><path d="M20 19a4 4 0 0 1-4 3h-3"/></svg>`;
+const iconOriginal = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 5-5"/></svg>`;
+
+function productCard(p){
+  return `<article class="card reveal">
+    <a href="#/product/${p.id}" class="tile" style="text-decoration:none;display:grid;place-items:center" aria-label="${p.name}">${ART[p.art]}</a>
+    <div class="card-body">
+      <span class="cat">${p.cat}</span>
+      <h3><a href="#/product/${p.id}" style="color:inherit">${p.name}</a></h3>
+      <p class="desc">${p.short}</p>
+      <div class="prow"><span class="price">${fmt(p.price)}</span>
+      <button class="mini" data-add="${p.id}">В корзину</button></div>
+    </div>
+  </article>`;
+}
+
+function productPage(p){
+  return `<div class="container page">
+    <div class="crumb"><a href="#/">Главная</a> / <a href="#/catalog">Каталог</a> / ${p.name}</div>
+    <div class="pd">
+      <div class="tile">${ART[p.art]}</div>
+      <div>
+        <span class="cat">${p.cat}</span>
+        <h1>${p.name}</h1>
+        <p class="sub" style="margin-bottom:16px">${p.short}</p>
+        <div class="prow" style="margin-bottom:18px">
+          <span class="price">${fmt(p.price)}<small>цена включает НДС</small></span>
+          <button class="btn" data-add="${p.id}">Добавить в корзину</button>
+        </div>
+        <div class="specs">${Object.entries(p.specs).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+        <div class="textblock">${p.desc.map(t=>`<p>${t}</p>`).join('')}</div>
+        <ul class="check">
+          <li>Гарантия 2 года и проверка перед отправкой</li>
+          <li>Доставка СДЭК и Почтой России, самовывоз в Москве</li>
+          <li>Возврат в течение 14 дней без объяснения причин</li>
+        </ul>
+      </div>
+    </div>
+    <section style="padding-top:40px">
+      <div class="sec-head"><h2>С этим товаром смотрят</h2></div>
+      <div class="grid3">${PRODUCTS.filter(x=>x.id!==p.id).slice(0,3).map(productCard).join('')}</div>
+    </section>
+  </div>`;
+}
+
+function homePage(){
+  const hits = PRODUCTS.filter(p=>p.badge==='Хит продаж'||p.badge==='Выбор редакции').slice(0,3);
+  const f = PRODUCTS.find(p=>p.id==='nord-p2') || PRODUCTS[0];
+  return `<div class="hero">
+    <div class="container">
+      <div>
+        <div class="kicker">Портативный звук · гарантия 2 года</div>
+        <h1>Слушайте свои FLAC так, как они записаны</h1>
+        <p class="lead">«Аудиопункт» — магазин портативных плееров, наушников и аксессуаров. Подбираем связку «источник + наушники», проверяем технику перед отправкой и держим запас расходников.</p>
+        <div class="btnrow">
+          <a class="btn" href="#/catalog">Перейти в каталог</a>
+          <a class="btn ghost" href="#/product/${f.id}">Смотреть хит: «Норд П2»</a>
+        </div>
+      </div>
+      <div class="heroart"><div class="tile">${ART.player}</div></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="sec-head reveal"><h2>Почему покупают у нас</h2><p>Магазин построен вокруг одной задачи: чтобы связка «плеер — кабель — наушники» работала с первого дня.</p></div>
+      <div class="grid4">
+        <div class="adv reveal"><div class="ic">${iconShield}</div><h3>Гарантия 2 года</h3><p>На всю технику, включая кабели. Ремонт и замена — без чеков и споров.</p></div>
+        <div class="adv reveal"><div class="ic">${iconCheck}</div><h3>Проверка перед отправкой</h3><p>Каждый прибор слушаем и замеряем каналы до упаковки в коробку.</p></div>
+        <div class="adv reveal"><div class="ic">${iconTruck}</div><h3>Доставка по России</h3><p>СДЭК и Почта России, самовывоз в Москве. Отправка в день заказа.</p></div>
+        <div class="adv reveal"><div class="ic">${iconHeadset}</div><h3>Помощь с подбором</h3><p>Расскажите, что слушаете и из чего — подберём связку и не навяжем лишнего.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal"><h2>Хиты каталога</h2><p>Три модели, которые чаще всего заказывают комплектом.</p></div>
+      <div class="grid3">${hits.map(productCard).join('')}</div>
+      <p style="margin-top:22px"><a class="btn ghost" href="#/catalog">Весь каталог — 7 товаров</a></p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="band reveal">
+        <div><div class="num">01</div><h3>Проверка каналов</h3><p>Синус и розовый шум по каждому каналу: дефекты драйверов ловим до отправки.</p></div>
+        <div><div class="num">02</div><h3>Прогрев 6 часов</h3><p>Розовый шум на 30% громкости — вы получаете наушники в рабочем режиме.</p></div>
+        <div><div class="num">03</div><h3>Упаковка с запасом</h3><p>Пенопластовые ложементы и двойной гофрокороб — плеер доезжает целым.</p></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function catalogPage(cat){
+  const list = (cat && CATS.includes(cat) && cat!=='Все') ? PRODUCTS.filter(p=>p.cat===cat) : PRODUCTS;
+  const chips = CATS.map(c=>{
+    const active = (c==='Все' && !cat) || c===cat;
+    return `<button class="chip ${active?'act':''}" data-cat="${c}">${c}</button>`;
+  }).join('');
+  const hash = cat && cat!=='Все' ? `#/catalog/${encodeURIComponent(cat)}` : '#/catalog';
+  return `<div class="container page">
+    <h1>Каталог</h1>
+    <p class="sub">Плееры, наушники и аксессуары. Нажмите на товар, чтобы открыть страницу с описанием и характеристиками.</p>
+    <div class="chips">${chips}</div>
+    <div class="grid3">${list.map(productCard).join('')}</div>
+    <p class="note" style="margin-top:20px">Товаров: ${list.length}. Цены — условные, для учебного прототипа.</p>
+  </div>`;
+}
+
+function aboutPage(){
+  return `<div class="container page">
+    <h1>О компании</h1>
+    <p class="sub">«Аудиопункт» — магазин портативного звука. Мы верим, что хороший звук не обязан жить в отдельной комнате: плеер и наушники должны собираться в связку, которую хочется взять с собой.</p>
+    <div class="textblock">
+      <p>Мы продаем технику, с которой сами ездим в метро: плееры, наушники, ЦАПы и всё, что их соединяет. Перед отправкой каждый прибор проходит проверку, а кабели и наконечники всегда есть в наличии — чтобы связку не пришлось пересобирать через месяц.</p>
+      <p>Принципы, на которых держится магазин:</p>
+    </div>
+    <ul class="principles" style="margin:18px 0 8px;padding-left:20px">
+      <li><b>Честный подбор.</b> Если наушникам не хватает мощности от смартфона, скажем прямо — и предложим ЦАП, а не «более дорогие наушники».</li>
+      <li><b>Проверка до отправки.</b> Каждый канал слушаем, замеряем и упаковываем в двойной короб.</li>
+      <li><b>Гарантия без споров.</b> Два года на всю технику; чек не обязателен — заказ найдём по номеру.</li>
+      <li><b>Запас расходников.</b> Наконечники, кабели и чехлы держим на складе, а не «под заказ».</li>
+    </ul>
+    <section style="padding-top:30px">
+      <div class="sec-head"><h2>Написать нам</h2><p>Оставьте сообщение — ответим в течение рабочего дня. В прототипе форма не отправляет данные на сервер, вы увидите подтверждение на странице.</p></div>
+      <form id="fbForm" style="max-width:480px">
+        <div class="field"><label for="fbName">Имя</label><input id="fbName" required autocomplete="name"></div>
+        <div class="field"><label for="fbMsg">Сообщение</label><textarea id="fbMsg" rows="4" required></textarea></div>
+        <button class="btn" type="submit">Отправить</button>
+        <div id="fbOk" style="display:none" class="okbox">Спасибо! Сообщение получено. В рабочем магазине оно уйдёт менеджеру.</div>
+      </form>
+    </section>
+  </div>`;
+}
+
+function deliveryPage(){
+  return `<div class="container page">
+    <h1>Доставка и оплата</h1>
+    <p class="sub">Отправляем в день заказа до 16:00 по московскому времени. Трек-номер приходит в SMS и на электронную почту.</p>
+
+    <div class="sec-head"><h2>Способы доставки</h2></div>
+    <div class="tblwrap"><div class="tw"><table>
+      <thead><tr><th>Способ</th><th>Срок</th><th>Стоимость</th><th>Примечание</th></tr></thead>
+      <tbody>
+        <tr><td>Самовывоз, Москва</td><td>в день заказа</td><td>бесплатно</td><td>пункт выдачи в центре, часы уточняйте</td></tr>
+        <tr><td>СДЭК до пункта выдачи</td><td>1–3 дня</td><td>от 250 ₽</td><td>по тарифам перевозчика</td></tr>
+        <tr><td>СДЭК курьером</td><td>1–3 дня</td><td>от 350 ₽</td><td>выбор даты при оформлении</td></tr>
+        <tr><td>Почта России</td><td>3–7 дней</td><td>от 300 ₽</td><td>населённые пункты без СДЭК</td></tr>
+      </tbody>
+    </table></div></div>
+
+    <div class="sec-head"><h2>Способы оплаты</h2></div>
+    <ul class="check">
+      <li><b>Банковская карта</b> — Visa, Mastercard, МИР; чек приходит на почту.</li>
+      <li><b>СБП</b> — оплата по QR-коду без комиссии.</li>
+      <li><b>Цифровой рубль</b> — оплата через кошелёк платформы цифрового рубля.</li>
+      <li><b>Наличными при получении</b> — в пунктах выдачи, поддерживающих наложенный платёж.</li>
+    </ul>
+    <p class="note" style="margin-bottom:24px">Оплата и доставка подключаются в панели конструктора; в прототипе они описаны и имитируются при оформлении заказа.</p>
+
+    <div class="sec-head"><h2>Возврат</h2></div>
+    <div class="textblock">
+      <p>Товар надлежащего качества можно вернуть в течение <b>14 дней</b> с момента получения. Наушники, для которых важна гигиена наконечников, принимаем с целой плёнкой на амбушюрах. Обратную доставку по причине брака оплачиваем мы.</p>
+    </div>
+  </div>`;
+}
+
+/* ---------- отчёт по ГОСТ ---------- */
+const REPORT = [
+  {group:'Наполненность', w:0.35, score:9, items:[
+    'Каталог: 7 товаров, у каждого — страница с описанием, ценой и изображением',
+    'Обязательные разделы: главная, каталог, доставка/оплата, о компании',
+    'Единые описания и характеристики, нет страниц-заглушек']},
+  {group:'Доступность', w:0.20, score:9, items:[
+    'Адаптивная вёрстка: мобильные, планшет, десктоп',
+    'Контраст текста соответствует WCAG, alt-подписи у иллюстраций',
+    'Навигация с клавиатуры, видимый фокус, aria-подписи']},
+  {group:'Эргономичность', w:0.25, score:8, items:[
+    'Понятная структура: до 3 кликов до любой страницы товара',
+    'Фильтр каталога, корзина с пересчётом, подтверждение заказа',
+    'Сниженная оценка: нет поиска по каталогу и сортировки (в плане доработки)']},
+  {group:'Безопасность', w:0.20, score:8, items:[
+    'Персональные данные обрабатываются с учётом 152-ФЗ (минимальный набор)',
+    'Нет сбора избыточных данных; форма обратной связи не хранит данные в прототипе',
+    'Сниженная оценка: HTTPS и защита от CSRF появятся после размещения на хостинге']}
+];
+const reportTotal = REPORT.reduce((s,g)=>s+g.w*g.score,0);
+
+function reportPage(){
+  return `<div class="container page">
+    <h1>Отчёт и качество</h1>
+    <p class="sub">Самооценка прототипа по группам показателей качества сайта: наполненность, доступность, эргономичность и безопасность. Весовые коэффициенты приняты по методике лабораторной работы.</p>
+
+    <div class="report-grid">
+      <div>
+        <div class="tw"><table>
+          <thead><tr><th>Группа показателей</th><th>Вес</th><th>Балл (0–10)</th><th>Взвеш.</th></tr></thead>
+          <tbody>
+            ${REPORT.map(g=>`<tr><td>${g.group}</td><td>${g.w.toFixed(2)}</td><td>${g.score}</td><td><b>${(g.w*g.score).toFixed(2)}</b></td></tr>`).join('')}
+            <tr><td colspan="3"><b>Итоговая оценка</b></td><td><b style="color:var(--accent)">${reportTotal.toFixed(2)}</b></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Группы и подкритерии взяты из учебных вопросов занятия; весовые коэффициенты — по методике дисциплины. Оценка снижена там, где прототип ограничен форматом «один файл без сервера».</p>
+
+        <div class="sec-head" style="margin-top:34px"><h2>Подробная самооценка</h2></div>
+        ${REPORT.map(g=>`<div class="adv" style="margin-bottom:14px"><h3>${g.group} — ${g.score}/10</h3><ul class="check" style="margin:6px 0 0">${g.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}
+      </div>
+
+      <div>
+        <div class="adv">
+          <h3>Подготовка к индексации</h3>
+          <ul class="check">
+            <li>Семантические адреса страниц: #/catalog, #/product/nord-p2</li>
+            <li>Метатеги title и description задаются для каждой страницы</li>
+            <li>Open Graph для шаринга в соцсетях и мессенджерах</li>
+            <li>robots.txt и sitemap.xml — см. шаблоны ниже</li>
+            <li>Место под счётчик Яндекс.Метрики зарезервировано в коде</li>
+          </ul>
+          <p class="note" style="margin-top:10px">После размещения на хостинге: добавить сайт в Яндекс.Вебмастер, подтвердить права и отправить sitemap.xml.</p>
+        </div>
+        <div class="adv" style="margin-top:16px">
+          <h3>Шаблон robots.txt</h3>
+          <pre>User-agent: *
+Allow: /
+Sitemap: https://audiopunkt.example/sitemap.xml</pre>
+        </div>
+        <div class="adv" style="margin-top:16px">
+          <h3>Шаблон sitemap.xml</h3>
+          <pre>&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;&lt;loc&gt;https://audiopunkt.example/&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://audiopunkt.example/#/catalog&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://audiopunkt.example/#/delivery&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://audiopunkt.example/#/about&lt;/loc&gt;&lt;/url&gt;
+&lt;/urlset&gt;</pre>
+        </div>
+        <div class="adv" style="margin-top:16px">
+          <h3>План доработки</h3>
+          <ul class="check">
+            <li>Поиск по каталогу и сортировка по цене</li>
+            <li>Отзывы покупателей с модерацией</li>
+            <li>Реальная оплата: карта, СБП, цифровой рубль</li>
+            <li>Подключение Яндекс.Метрики и Вебмастера</li>
+            <li>HTTPS-сертификат и защита форм</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- корзина и оформление ---------- */
+function cartPage(){
+  if(!cart.length){
+    return `<div class="container page">
+      <h1>Корзина</h1>
+      <p class="sub">Пока пусто. Загляните в каталог — там 7 товаров и комплекты под подбор связки.</p>
+      <a class="btn" href="#/catalog">Перейти в каталог</a>
+    </div>`;
+  }
+  return `<div class="container page">
+    <h1>Корзина</h1>
+    <p class="sub">Проверьте состав заказа и перейдите к оформлению.</p>
+    <div style="max-width:640px">
+      ${cart.map(i=>{
+        const p = byId(i.id); if(!p) return '';
+        return `<div class="cart-item">
+          <div class="tile">${ART[p.art]}</div>
+          <div class="grow"><b>${p.name}</b><div style="color:var(--muted);font-size:13.5px">${fmt(p.price)} за шт.</div>
+            <div class="qty" style="margin-top:6px">
+              <button data-dec="${i.id}" aria-label="Уменьшить">−</button><span>${i.qty}</span><button data-inc="${i.id}" aria-label="Увеличить">+</button>
+            </div></div>
+          <div style="text-align:right"><div style="font-weight:700">${fmt(p.price*i.qty)}</div>
+            <button class="link-danger" data-del="${i.id}">удалить</button></div>
+        </div>`;
+      }).join('')}
+      <div class="sumline"><span>Товары</span><span>${fmt(cartTotal())}</span></div>
+      <div class="sumline"><span>Доставка</span><span>рассчитывается при оформлении</span></div>
+      <div class="sumline total"><span>Итого</span><span>${fmt(cartTotal())}</span></div>
+      <div class="btnrow" style="margin-top:18px">
+        <a class="btn" href="#/checkout">Оформить заказ</a>
+        <a class="btn ghost" href="#/catalog">Продолжить покупки</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function checkoutPage(){
+  return `<div class="container page">
+    <h1>Оформление заказа</h1>
+    <p class="sub">Заполните данные — заказ попадёт в демо-админку. Это прототип: данные не уходят на сервер.</p>
+    <form id="orderForm" style="max-width:520px">
+      <div class="field"><label for="oName">Имя и фамилия</label><input id="oName" required autocomplete="name"></div>
+      <div class="field"><label for="oPhone">Телефон</label><input id="oPhone" type="tel" required placeholder="+7 900 000-00-00"></div>
+      <div class="field"><label for="oCity">Город</label><input id="oCity" required value="Москва"></div>
+      <label style="display:block;color:var(--muted);font-size:13px;margin-bottom:6px">Доставка</label>
+      <div class="radio-row" id="oDel">
+        <label><input type="radio" name="del" value="Самовывоз (Москва), бесплатно" checked>Самовывоз, Москва — бесплатно</label>
+        <label><input type="radio" name="del" value="СДЭК до ПВЗ, от 250 ₽">СДЭК до пункта выдачи</label>
+        <label><input type="radio" name="del" value="СДЭК курьером, от 350 ₽">СДЭК курьером</label>
+        <label><input type="radio" name="del" value="Почта России, от 300 ₽">Почта России</label>
+      </div>
+      <label style="display:block;color:var(--muted);font-size:13px;margin-bottom:6px">Оплата</label>
+      <div class="radio-row" id="oPay">
+        <label><input type="radio" name="pay" value="Банковская карта" checked>Банковская карта</label>
+        <label><input type="radio" name="pay" value="СБП (QR-код)">СБП (QR-код)</label>
+        <label><input type="radio" name="pay" value="Цифровой рубль">Цифровой рубль</label>
+      </div>
+      <button class="btn" type="submit">Подтвердить заказ</button>
+      <div id="orderErr" style="display:none" class="errbox">Заполните имя и телефон — без них заказ оформить нельзя.</div>
+      <div id="orderOk" style="display:none" class="okbox"></div>
+    </form>
+  </div>`;
+}
+
+function placeOrder(e){
+  e.preventDefault();
+  const name = document.getElementById('oName').value.trim();
+  const phone = document.getElementById('oPhone').value.trim();
+  const city = document.getElementById('oCity').value.trim();
+  if(!name || !phone){ document.getElementById('orderErr').style.display='block'; return; }
+  document.getElementById('orderErr').style.display='none';
+  const del = document.querySelector('input[name="del"]:checked').value;
+  const pay = document.querySelector('input[name="pay"]:checked').value;
+  let orders = [];
+  try{ orders = JSON.parse(localStorage.getItem('ap_orders')||'[]'); }catch(err){ orders=[]; }
+  const num = 'AP-'+String(orders.length+1).padStart(4,'0');
+  orders.push({num, name, phone, city, del, pay, items: cart.map(i=>({id:i.id, qty:i.qty})), total: cartTotal(), status:'новый'});
+  try{ localStorage.setItem('ap_orders', JSON.stringify(orders)); }catch(err){}
+  cart = []; saveCart(); updateBadge();
+  const ok = document.getElementById('orderOk');
+  ok.style.display='block';
+  ok.innerHTML = `Заказ <b>${num}</b> принят! Состав и статус видны в <a href="#/admin">админ-панели</a> (демо).`;
+  const form = document.getElementById('orderForm');
+  form.querySelector('button[type="submit"]').disabled = true;
+  toast('Заказ оформлен');
+}
+
+/* ---------- админ-панель (демо) ---------- */
+function adminPage(){
+  const logged = sessionStorage.getItem('ap_admin')==='1';
+  if(!logged){
+    return `<div class="container page">
+      <h1>Админ-панель</h1>
+      <p class="admin-note">Демонстрация учётной записи администратора конструктора: вход, список заказов и статусы. Данные хранятся только в этом браузере.</p>
+      <form id="admForm" style="max-width:360px">
+        <div class="field"><label for="aLogin">Логин</label><input id="aLogin" required autocomplete="username"></div>
+        <div class="field"><label for="aPass">Пароль</label><input id="aPass" type="password" required autocomplete="current-password"></div>
+        <button class="btn" type="submit">Войти</button>
+        <div id="admErr" style="display:none" class="errbox">Неверный логин или пароль. Подсказка: demo / demo.</div>
+      </form>
+    </div>`;
+  }
+  let orders = [];
+  try{ orders = JSON.parse(localStorage.getItem('ap_orders')||'[]'); }catch(e){ orders=[]; }
+  return `<div class="container page">
+    <h1>Админ-панель</h1>
+    <p class="admin-note">Демо-панель конструктора. Заказы берутся из этого браузера; в реальном магазине список приходит с сервера, а доступ защищается HTTPS.</p>
+    <div class="btnrow" style="margin-bottom:18px">
+      <a class="btn ghost" href="#/catalog">Каталог</a>
+      <button class="btn ghost" id="admLogout">Выйти</button>
+    </div>
+    <div class="sec-head"><h2>Заказы (${orders.length})</h2></div>
+    ${orders.length? orders.map((o,idx)=>`<div class="order-row">
+        <span class="status ${o.status==='обработан'?'done':''}">${o.status}</span>
+        <div class="grow"><b>${o.num}</b> · ${o.name} · ${o.phone} · ${o.city}<br>
+        <span style="color:var(--muted);font-size:13.5px">${o.del} · оплата: ${o.pay} · ${fmt(o.total)}</span></div>
+        ${o.status==='новый'?`<button class="mini" data-done="${idx}">Обработан</button>`:''}
+      </div>`).join('')
+      : `<p style="color:var(--muted)">Заказов пока нет. Оформите заказ в корзине — он появится здесь.</p>`}
+    <div class="sec-head" style="margin-top:34px"><h2>Товары на витрине</h2></div>
+    <div class="tw"><table>
+      <thead><tr><th>Товар</th><th>Категория</th><th>Цена</th></tr></thead>
+      <tbody>${PRODUCTS.map(p=>`<tr><td>${p.name}</td><td>${p.cat}</td><td>${fmt(p.price)}</td></tr>`).join('')}</tbody>
+    </table></div>
+  </div>`;
+}
+
+/* ================= роутер ================= */
+function render(){
+  const hash = location.hash || '#/';
+  const parts = hash.replace(/^#\//,'').split('/').map(decodeURIComponent);
+  const app = document.getElementById('app');
+  let page='', title='Аудиопункт — интернет-магазин портативного звука', desc='Интернет-магазин портативного звука: Hi-Fi плееры, наушники, ЦАПы. Гарантия 2 года. Учебный прототип.';
+  let nav = 'home';
+  const [r, sub] = parts;
+
+  if(r==='catalog'){
+    const cat = sub && CATS.includes(sub) ? sub : '';
+    page = catalogPage(cat);
+    title = 'Каталог — Аудиопункт'; desc='Каталог портативных Hi-Fi плееров, наушников и аксессуаров. 7 товаров с описаниями и ценами.'; nav='catalog';
+  } else if(r==='product'){
+    const p = byId(sub);
+    if(p){ page = productPage(p); title = p.name+' — Аудиопункт'; desc = p.short+'. Характеристики, цена и описание товара.'; nav='catalog'; }
+    else { page = `<div class="container page"><h1>Товар не найден</h1><p class="sub">Такой страницы в каталоге нет.</p><a class="btn" href="#/catalog">В каталог</a></div>`; }
+  } else if(r==='delivery'){ page = deliveryPage(); title='Доставка и оплата — Аудиопункт'; desc='Способы доставки: самовывоз, СДЭК, Почта России. Оплата картой, СБП, цифровым рублём.'; nav='delivery'; }
+  else if(r==='about'){ page = aboutPage(); title='О компании — Аудиопункт'; desc='«Аудиопункт» — магазин портативного звука: принципы, гарантия, обратная связь.'; nav='about'; }
+  else if(r==='report'){ page = reportPage(); title='Отчёт и качество (ГОСТ Р 71362-2024) — Аудиопункт'; desc='Самооценка сайта по группам показателей качества и план доработки.'; nav='report'; }
+  else if(r==='cart'){ page = cartPage(); title='Корзина — Аудиопункт'; nav=''; }
+  else if(r==='checkout'){ page = checkoutPage(); title='Оформление заказа — Аудиопункт'; nav=''; }
+  else if(r==='admin'){ page = adminPage(); title='Админ-панель — Аудиопункт'; nav='admin'; }
+  else if(!r){ page = homePage(); }
+  else { page = `<div class="container page"><h1>Страница не найдена</h1><p class="sub">Проверьте адрес или вернитесь на главную.</p><a class="btn" href="#/">На главную</a></div>`; }
+
+  app.innerHTML = page;
+  document.title = title;
+  const m = document.querySelector('meta[name="description"]');
+  if(m) m.setAttribute('content', desc);
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('act', a.dataset.nav===nav));
+  updateBadge();
+  document.getElementById('mainnav').classList.remove('open');
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  observeReveals();
+}
+
+/* делегирование событий */
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-add],[data-inc],[data-dec],[data-del],[data-cat],[data-done]');
+  if(!t) return;
+  if(t.dataset.add){
+    const it = cart.find(i=>i.id===t.dataset.add);
+    if(it) it.qty++; else cart.push({id:t.dataset.add, qty:1});
+    saveCart(); updateBadge(); toast('Добавлено в корзину');
+    if(location.hash.startsWith('#/cart')) render();
+  }
+  if(t.dataset.inc){ const it = cart.find(i=>i.id===t.dataset.inc); if(it){ it.qty++; saveCart(); updateBadge(); render(); } }
+  if(t.dataset.dec){ const it = cart.find(i=>i.id===t.dataset.dec); if(it){ it.qty--; if(it.qty<1) cart = cart.filter(x=>x.id!==it.id); saveCart(); updateBadge(); render(); } }
+  if(t.dataset.del){ cart = cart.filter(x=>x.id!==t.dataset.del); saveCart(); updateBadge(); render(); }
+  if(t.dataset.cat){ const c = t.dataset.cat==='Все' ? '#/catalog' : '#/catalog/'+encodeURIComponent(t.dataset.cat); location.hash = c; }
+  if(t.dataset.done!==''){
+    let orders = [];
+    try{ orders = JSON.parse(localStorage.getItem('ap_orders')||'[]'); }catch(err){ orders=[]; }
+    if(orders[t.dataset.done]){ orders[t.dataset.done].status='обработан'; localStorage.setItem('ap_orders', JSON.stringify(orders)); render(); }
+  }
+});
+
+document.addEventListener('submit', e=>{
+  if(e.target.id==='orderForm') placeOrder(e);
+  if(e.target.id==='fbForm'){
+    e.preventDefault();
+    const n = document.getElementById('fbName').value.trim();
+    const msg = document.getElementById('fbMsg').value.trim();
+    if(!n || !msg) return;
+    document.getElementById('fbOk').style.display='block';
+    e.target.reset();
+  }
+  if(e.target.id==='admForm'){
+    e.preventDefault();
+    const l = document.getElementById('aLogin').value.trim();
+    const p = document.getElementById('aPass').value;
+    if(l==='demo' && p==='demo'){ sessionStorage.setItem('ap_admin','1'); render(); }
+    else document.getElementById('admErr').style.display='block';
+  }
+});
+
+document.addEventListener('click', e=>{
+  if(e.target.id==='admLogout'){ sessionStorage.removeItem('ap_admin'); render(); }
+  if(e.target.id==='cartBtn') location.hash='#/cart';
+});
+
+document.getElementById('burger').addEventListener('click', ()=>{
+  document.getElementById('mainnav').classList.toggle('open');
+});
+
+/* мягкое появление блоков при смене страницы */
+function observeReveals(){
+  requestAnimationFrame(()=> document.querySelectorAll('.reveal:not(.on)').forEach(el=>el.classList.add('on')));
+}
+
+addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
