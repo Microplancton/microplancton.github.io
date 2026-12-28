@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://microplancton.github.io/sitemap.xml
